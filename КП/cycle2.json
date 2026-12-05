@@ -1,0 +1,10 @@
+{
+    "max_parallel": 2,
+    "mutexes": [],
+    "jobs": [
+        { "name": "S", "cmd": "sleep 1", "deps": [] },
+        { "name": "A", "cmd": "sleep 1", "deps": ["S", "C"] },
+        { "name": "B", "cmd": "sleep 1", "deps": ["A"] },
+        { "name": "C", "cmd": "sleep 1", "deps": ["B"] }
+    ]
+}

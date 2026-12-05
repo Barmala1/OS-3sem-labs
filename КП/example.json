@@ -1,0 +1,10 @@
+{
+    "max_parallel": 4,
+    "mutexes": ["db_lock", "file_lock"],
+    "jobs": [
+        { "name": "A", "cmd": "sleep 1", "deps": [] },
+        { "name": "B", "cmd": "sleep 2", "deps": ["A"], "mutex": "db_lock" },
+        { "name": "C", "cmd": "sleep 1", "deps": ["A"], "mutex": "db_lock" },
+        { "name": "D", "cmd": "sleep 1", "deps": ["B","C"] }
+    ]
+}
